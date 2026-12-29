@@ -78,6 +78,11 @@ def verify(character, line, left_context, right_context):
               file=sys.stderr)
         return False
 
+    if not left_context and not right_context:
+        return False
+    if character in (chr(8211), chr(8212)) and (not left_context or not right_context):
+        return False
+
     # Verification for ellipsis: can be enclosed by square brackets on both sides,
     #                            or alpha-space on left and right,
     #                            or alpha-space on one side and quotation mark on the other
@@ -105,7 +110,8 @@ def verify(character, line, left_context, right_context):
     # (reference https://www.thepunctuationguide.com/en-dash.html)
     if character == chr(8211):
         return (left_context[-1].isalpha() and right_context[0].isalpha()) or \
-               (left_context[-2].isalpha() and left_context[-1].isspace() \
+               (len(left_context) >= 2 and len(right_context) >= 2 \
+                and left_context[-2].isalpha() and left_context[-1].isspace() \
                 and right_context[0].isspace() and right_context[1].isalpha())
 
     # TODO: Interrupted quotes should be em dash

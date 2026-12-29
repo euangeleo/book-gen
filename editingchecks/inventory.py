@@ -95,7 +95,7 @@ def main():
     """Generate a character inventory"""
 
     # Check for proper command line usage
-    if len(sys.argv) is not 2:
+    if len(sys.argv) != 2:
         print("Usage: inventory.py text_file")
         exit(1)
 
@@ -115,7 +115,7 @@ def main():
         print("Could not read {}".format(filename))
         exit(1)
 
-    prettyprint(sorted(getinventory(lines)))
+    prettyprint(getinventory(lines))
     exit(0)
 
 
